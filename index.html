@@ -261,7 +261,9 @@ document.title = CONFIG.name;
   if(!r){ paths = DEMO; n.textContent = "미리보기 화면이에요. 단원 탭의 자료는 예시이고, GitHub에 올리면 실제 자료가 보여요."; n.style.display="block"; }
   else { try{ paths = await loadTree(r); }catch(e){ paths = []; n.textContent = "자료 목록을 불러오지 못했어요. 잠시 뒤 새로고침해 주세요."; n.style.display="block"; } }
   state.files = buildFiles(paths);
-  state.units = [...new Set(state.files.map(f=>f.unit))].sort(nat);
+  const rootP = CONFIG.root+"/";
+  const folders = paths.map(p=>p.path).filter(p=>p.startsWith(rootP) && p.slice(rootP.length).includes("/")).map(p=>p.slice(rootP.length).split("/")[0]);
+  state.units = [...new Set([...folders, ...state.files.map(f=>f.unit)])].sort(nat);
   render();
 })();
 }
