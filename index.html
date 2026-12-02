@@ -5,26 +5,29 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>수업 자료실</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
   :root{
-    --bg:#edf2fa; --panel:#fff; --ink:#16181d; --sub:#6c717b; --line:#e7eaf0; --soft:#f5f6f8;
+    --bg:#fdf6e9; --panel:#fff; --ink:#3b2f2a; --sub:#7a6f68; --line:#efe6d8; --soft:#fbf5ec;
     --blue:#1d4ed8;
   }
   *{box-sizing:border-box;min-width:0}
-  body{margin:0;font-family:"Noto Sans KR",-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
+  body{margin:0;background-image:radial-gradient(circle at 12% 8%,#dff1fb 0,transparent 38%),radial-gradient(circle at 92% 96%,#fde9c7 0,transparent 40%);background-attachment:fixed;font-family:"Noto Sans KR",-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
   .wrap{max-width:1180px;margin:0 auto;padding:24px 20px 60px;display:grid;grid-template-columns:270px minmax(0,1fr);gap:22px;align-items:start}
 
   /* 프로필 카드 */
   .profile{background:var(--panel);border-radius:26px;padding:28px 22px 22px;text-align:center;position:sticky;top:24px;box-shadow:0 4px 24px rgba(30,50,90,.06)}
-  .avatar{width:120px;height:120px;margin:0 auto 14px;border-radius:50%;background:#e6eefc;display:grid;place-items:center}
-  .profile h1{font-size:22px;margin:0 0 6px;letter-spacing:-.03em;font-weight:800}
+  .avatar{width:140px;height:140px;margin:0 auto 10px;border-radius:50%;background:#dff1fb;display:grid;place-items:end center;overflow:hidden}
+  .avatar img{width:118px;height:auto;display:block;margin-bottom:-4px;transition:transform .25s}
+  .avatar:hover img{transform:rotate(-6deg) translateY(-3px)}
+  @media (prefers-reduced-motion:reduce){.avatar img{transition:none}}
+  .profile h1{font-family:Jua,"Noto Sans KR",sans-serif;font-size:25px;margin:0 0 6px;letter-spacing:-.01em;font-weight:400;line-height:1.25}
   .profile p{margin:0;font-size:14px;color:#3d4250}
   .stats{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:20px 0 16px}
-  .stat{border:1px solid var(--line);border-radius:16px;padding:12px 6px}
+  .stat{background:#fff8e8;border:0;border-radius:16px;padding:12px 6px}
   .stat b{display:block;font-size:22px;font-weight:800}
   .stat span{font-size:12px;color:var(--sub)}
-  .black-btn{display:block;width:100%;border:0;border-radius:14px;background:var(--ink);color:#fff;font:inherit;font-weight:700;font-size:15px;padding:14px;cursor:pointer;text-decoration:none}
+  .black-btn{display:block;width:100%;border:0;border-radius:99px;background:#f5c544;color:#3b2f2a !important;box-shadow:0 3px 0 #d9a520;color:#fff;font:inherit;font-weight:700;font-size:15px;padding:14px;cursor:pointer;text-decoration:none}
   .foot{font-size:12px;color:var(--sub);margin-top:14px}
 
   /* 탭 */
@@ -32,12 +35,12 @@
   .tab{border:0;background:transparent;font:inherit;font-size:15px;font-weight:700;color:#2b2f38;padding:10px 16px;border-radius:99px;cursor:pointer;display:flex;gap:6px;align-items:center;white-space:nowrap}
   .tab small{color:var(--sub);font-weight:500;font-size:13px}
   .tab:hover{background:var(--soft)}
-  .tab.on{background:var(--ink);color:#fff}
-  .tab.on small{color:#c9ccd3}
+  .tab.on{background:#f5c544;color:#3b2f2a}
+  .tab.on small{color:#6b5418}
 
   .board{background:var(--panel);border-radius:22px;padding:24px;margin-top:14px;box-shadow:0 4px 24px rgba(30,50,90,.06)}
   .board-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:18px}
-  .board-head h2{margin:0;font-size:20px;font-weight:800;letter-spacing:-.02em}
+  .board-head h2{margin:0;font-family:Jua,"Noto Sans KR",sans-serif;font-size:23px;font-weight:400}
   .tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
   .search{border:1px solid var(--line);background:var(--soft);border-radius:99px;padding:9px 16px;font:inherit;font-size:16px;width:200px;outline:none}
   .search:focus{border-color:var(--blue);background:#fff}
@@ -52,11 +55,11 @@
   .tags{position:absolute;left:10px;top:10px;display:flex;flex-wrap:wrap;gap:5px;right:10px}
   .tg{font-size:12px;font-weight:700;color:#fff;padding:3px 10px;border-radius:99px}
   .body{padding:14px 14px 14px;display:flex;flex-direction:column;gap:6px;flex:1}
-  .body h3{margin:0;font-size:15.5px;font-weight:800;line-height:1.35;word-break:keep-all;overflow-wrap:anywhere}
+  .body h3{margin:0;font-family:Jua,"Noto Sans KR",sans-serif;font-size:17px;font-weight:400;line-height:1.35;word-break:keep-all;overflow-wrap:anywhere}
   .body p{margin:0;font-size:13.5px;color:var(--sub);line-height:1.5}
   .btns{display:flex;gap:6px;margin-top:auto;padding-top:8px}
-  .pill{flex:1;text-align:center;border:1.5px solid #8ab4f0;color:var(--ink);background:#fff;border-radius:99px;padding:7px 6px;font:inherit;font-size:13px;font-weight:700;text-decoration:none;cursor:pointer;white-space:nowrap}
-  .pill:hover{background:#eef4fe}
+  .pill{flex:1;text-align:center;border:1.5px solid #f0d27a;color:var(--ink);background:#fff;border-radius:99px;padding:7px 6px;font:inherit;font-size:13px;font-weight:700;text-decoration:none;cursor:pointer;white-space:nowrap}
+  .pill:hover{background:#fff6dc}
 
   .empty{padding:50px 10px;text-align:center;color:var(--sub)}
   .notice{background:#fff6dd;border:1px solid #f0dfa8;color:#6b5512;border-radius:14px;padding:10px 14px;font-size:13.5px;margin-bottom:14px;display:none}
@@ -67,6 +70,7 @@
     .wrap{grid-template-columns:1fr}
     .profile{position:static;display:grid;grid-template-columns:80px 1fr;gap:4px 16px;text-align:left;align-items:center;padding:18px}
     .avatar{width:80px;height:80px;margin:0;grid-row:span 2}
+    .avatar img{width:66px}
     .stats,.black-btn,.foot{grid-column:1/-1}
     .stats{margin:10px 0 4px}
     .tabs{flex-wrap:nowrap;overflow-x:auto}
@@ -78,16 +82,7 @@
 <body>
 <div class="wrap">
   <aside class="profile">
-    <div class="avatar" aria-hidden="true">
-      <svg width="86" height="86" viewBox="0 0 86 86">
-        <rect x="16" y="40" width="54" height="34" rx="6" fill="#2f6fd6"/>
-        <path d="M10 44 43 16l33 28" fill="none" stroke="#16181d" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
-        <rect x="36" y="52" width="14" height="22" rx="3" fill="#fff"/>
-        <rect x="22" y="48" width="9" height="9" rx="2" fill="#bcd3fb"/>
-        <rect x="55" y="48" width="9" height="9" rx="2" fill="#bcd3fb"/>
-        <circle cx="61" cy="22" r="5" fill="#f59e0b"/>
-      </svg>
-    </div>
+    <div class="avatar"><img src="https://zzzzang78.github.io/gigakong/img/kong_12_hello.png" alt="인사하는 기가콩"></div>
     <h1 id="pName"></h1>
     <p id="pIntro"></p>
     <div class="stats">
