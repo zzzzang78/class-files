@@ -195,7 +195,7 @@ function progCard(p,i){
   return `<article class="card"><div class="thumb" style="background:${THUMB_BG[i%THUMB_BG.length]}">${img}
     <div class="tags">${(p.tags||[]).map(t=>`<span class="tg" style="background:${tagColor(t)}">${esc(t)}</span>`).join("")}</div></div>
     <div class="body"><h3>${esc(p.title)}</h3><p>${esc(p.desc||"")}</p>
-    <div class="btns">${href?`<a class="pill" href="${esc(href)}" target="_blank" rel="noopener">웹사이트 이동 ↗</a>
+    <div class="btns">${href?`<a class="pill" href="${esc(href)}" target="_blank" rel="noopener">바로가기 ↗</a>
     <button class="pill" data-copy="${esc(href)}">링크 복사</button>`:`<span class="pill" style="opacity:.5;cursor:default">링크 준비 중</span>`}</div></div></article>`;
 }
 function fileCard(f){
