@@ -61,7 +61,15 @@
   .pill{flex:1;text-align:center;border:1.5px solid #f0d27a;color:var(--ink);background:#fff;border-radius:99px;padding:7px 6px;font:inherit;font-size:13px;font-weight:700;text-decoration:none;cursor:pointer;white-space:nowrap}
   .pill:hover{background:#fff6dc}
 
-  .empty{padding:50px 10px;text-align:center;color:var(--sub)}
+  .empty{grid-column:1/-1;padding:28px 10px 34px;text-align:center;color:var(--sub);display:flex;flex-direction:column;align-items:center;gap:6px}
+  .empty img{width:120px;height:auto}
+  .empty b{font-family:Jua,"Noto Sans KR",sans-serif;font-weight:400;font-size:20px;color:var(--ink)}
+  .empty span{font-size:14px}
+  .friends{display:flex;justify-content:center;align-items:flex-end;gap:4px;margin:0 0 14px;height:78px}
+  .friends img{height:70px;width:auto;transition:transform .2s}
+  .friends img:nth-child(2){height:76px}
+  .friends img:hover{transform:translateY(-6px) rotate(-4deg)}
+  @media (prefers-reduced-motion:reduce){.friends img{transition:none}}
   .notice{background:#fff6dd;border:1px solid #f0dfa8;color:#6b5512;border-radius:14px;padding:10px 14px;font-size:13.5px;margin-bottom:14px;display:none}
   .toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%) translateY(20px);background:var(--ink);color:#fff;padding:10px 18px;border-radius:99px;font-size:14px;opacity:0;transition:.2s;pointer-events:none;z-index:9}
   .toast.show{opacity:1;transform:translateX(-50%)}
@@ -72,6 +80,7 @@
     .avatar{width:80px;height:80px;margin:0;grid-row:span 2}
     .avatar img{width:66px}
     .stats,.black-btn,.foot{grid-column:1/-1}
+    .friends{display:none}
     .stats{margin:10px 0 4px}
     .tabs{flex-wrap:nowrap;overflow-x:auto}
     .search{width:100%}
@@ -88,6 +97,11 @@
     <div class="stats">
       <div class="stat"><b id="sProg">0</b><span>수업 프로그램</span></div>
       <div class="stat"><b id="sFile">0</b><span>수업 자료</span></div>
+    </div>
+    <div class="friends" aria-hidden="true">
+      <img src="https://zzzzang78.github.io/gigakong/img/toto.png" alt="" title="토토">
+      <img src="https://zzzzang78.github.io/gigakong/img/gomgom.png" alt="" title="곰곰">
+      <img src="https://zzzzang78.github.io/gigakong/img/nyangnyang.png" alt="" title="냥냥">
     </div>
     <a class="black-btn" id="shareBtn" href="#">사이트 링크 복사</a>
     <div class="foot" id="pFoot"></div>
@@ -228,7 +242,7 @@ function render(){
     up.hidden = !r;
     if(r) up.href = `https://github.com/${r.owner}/${r.repo}/upload/${CONFIG.branch}/${enc(CONFIG.root+"/"+state.tab)}`;
   }
-  $("#grid").innerHTML = html || `<div class="empty">${q?"찾는 자료가 없어요.":"아직 자료가 없어요."}</div>`;
+  $("#grid").innerHTML = html || `<div class="empty"><img src="https://zzzzang78.github.io/gigakong/img/kong_11_think.png" alt="고민하는 기가콩"><b>${q?"음… 찾는 자료가 없어요":"아직 자료가 없어요"}</b><span>${q?"다른 낱말로 찾아볼까요?":(state.tab==="__prog"?"새 수업 프로그램을 기다리는 중!":"오른쪽 위 ＋ 자료 올리기로 첫 자료를 넣어 보세요")}</span></div>`;
 }
 
 function copy(text){
